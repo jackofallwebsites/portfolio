@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile - DevForum</title>
+
+  <style>
+    :root{
+      --bg:#0b1020;
+      --bg2:#0f1730;
+      --page:#f6f7fb;
+      --card:#ffffff;
+      --text:#0f172a;
+      --muted:#64748b;
+      --border: rgba(15,23,42,0.10);
+      --shadow: 0 10px 30px rgba(2,6,23,0.10);
+      --shadow-soft: 0 6px 18px rgba(2,6,23,0.08);
+      --radius: 16px;
+
+      --brand-1:#667eea;
+      --brand-2:#764ba2;
+
+      --danger:#ef4444;
+      --danger-2:#b91c1c;
+
+      --max: 980px;
+    }
+
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+      background: var(--page);
+      color: var(--text);
+    }
+
+    header{
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(15,23,42,0.08);
+    }
+
+    .header-content{
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 14px 18px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 14px;
+    }
+
+    .logo{
+      font-weight: 900;
+      letter-spacing: -0.2px;
+      display:flex;
+      align-items:center;
+      gap: 10px;
+      user-select:none;
+    }
+
+    .logo::before{
+      content:"";
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--brand-1), var(--brand-2));
+      box-shadow: 0 0 0 6px rgba(102,126,234,0.14);
+    }
+
+    .nav-links{
+      display:flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content:flex-end;
+    }
+
+    .nav-links a{
+      color: var(--text);
+      text-decoration:none;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 10px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(15,23,42,0.10);
+      background: rgba(255,255,255,0.70);
+      transition: transform .15s, background .15s;
+    }
+
+    .nav-links a:hover{
+      transform: translateY(-1px);
+      background: rgba(255,255,255,0.95);
+    }
+
+    .container{
+      max-width: var(--max);
+      margin: 26px auto;
+      padding: 0 18px 30px;
+    }
+
+    .profile-card,
+    .recent-activity{
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 22px;
+    }
+
+    .profile-card{ margin-bottom: 16px; }
+
+    .profile-header{
+      display:flex;
+      align-items:center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .avatar{
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--brand-1), var(--brand-2));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:#fff;
+      font-weight: 900;
+      font-size: 24px;
+      box-shadow: 0 12px 24px rgba(102,126,234,0.20);
+      flex: 0 0 auto;
+    }
+
+    .profile-info h1{
+      font-size: 22px;
+      letter-spacing: -0.3px;
+      margin-bottom: 2px;
+    }
+
+    .profile-info p{
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    .stats{
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 10px;
+    }
+
+    .stat{
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      background: #fbfbfd;
+      box-shadow: var(--shadow-soft);
+      text-align:left;
+    }
+
+    .stat-number{
+      font-size: 18px;
+      font-weight: 900;
+      color: #1b2a7a;
+      display:block;
+      margin-bottom: 4px;
+    }
+
+    .stat-label{
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 12px;
+    }
+
+    .admin-section{
+      margin: 16px 0;
+      border-radius: var(--radius);
+      padding: 18px;
+      border: 1px solid rgba(239,68,68,0.20);
+      background: linear-gradient(135deg, rgba(239,68,68,0.10), rgba(185,28,28,0.08));
+      box-shadow: var(--shadow);
+    }
+
+    .admin-section h2{
+      font-size: 16px;
+      letter-spacing: -0.2px;
+      margin-bottom: 10px;
+      color: #7f1d1d;
+    }
+
+    .admin-section p{
+      color: #7f1d1d;
+      font-weight: 700;
+      font-size: 13px;
+      opacity: 0.9;
+    }
+
+    .flag-btn{
+      margin-top: 12px;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-weight: 900;
+      cursor:pointer;
+      background: linear-gradient(135deg, var(--danger), var(--danger-2));
+      color: #fff;
+      box-shadow: 0 12px 24px rgba(239,68,68,0.18);
+      transition: transform .15s, box-shadow .15s, filter .15s;
+    }
+
+    .flag-btn:hover{
+      transform: translateY(-2px);
+      filter: saturate(1.05);
+      box-shadow: 0 16px 30px rgba(239,68,68,0.22);
+    }
+
+    .flag-display{
+      margin-top: 12px;
+      background: #0b1222;
+      color: #e5e7eb;
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 14px;
+      border-radius: 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      word-break: break-all;
+      display:none;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .recent-activity h2{
+      margin-bottom: 12px;
+      font-size: 16px;
+      letter-spacing: -0.2px;
+    }
+
+    .activity-item{
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(15,23,42,0.08);
+    }
+    .activity-item:last-child{ border-bottom:none; }
+
+    .activity-title{
+      font-weight: 900;
+      margin-bottom: 4px;
+    }
+
+    .activity-meta{
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 12px;
+    }
+
+    @media (max-width: 720px){
+      .header-content{
+        flex-direction: column;
+        align-items:flex-start;
+      }
+      .nav-links{ justify-content:flex-start; }
+      .profile-header{ align-items:flex-start; }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="header-content">
+      <div class="logo">DevForum</div>
+      <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/forum">Forum</a>
+        <a href="/profile">Profile</a>
+        <a href="/logout">Logout</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="profile-card">
+      <div class="profile-header">
+        <div class="avatar"><%= username.charAt(0).toUpperCase() %></div>
+        <div class="profile-info">
+          <h1><%= username %></h1>
+          <p>Forum Member</p>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat">
+          <span class="stat-number">42</span>
+          <span class="stat-label">Posts</span>
+        </div>
+        <div class="stat">
+          <span class="stat-number">156</span>
+          <span class="stat-label">Replies</span>
+        </div>
+        <div class="stat">
+          <span class="stat-number">89</span>
+          <span class="stat-label">Likes</span>
+        </div>
+        <div class="stat">
+          <span class="stat-number">2y</span>
+          <span class="stat-label">Member Since</span>
+        </div>
+      </div>
+    </div>
+
+    <% if (isAdmin === 'true') { %>
+    <div class="admin-section">
+      <h2>🔒 Administrator Access</h2>
+      <p>Restricted actions available for administrators.</p>
+      <button class="flag-btn" onclick="getFlag()">Get Flag</button>
+      <div class="flag-display" id="flag-display"></div>
+    </div>
+    <% } %>
+
+    <div class="recent-activity">
+      <h2>Recent Activity</h2>
+
+      <div class="activity-item">
+        <div class="activity-title">Posted in "General Discussion"</div>
+        <div class="activity-meta">2 hours ago • Welcome to DevForum!</div>
+      </div>
+
+      <div class="activity-item">
+        <div class="activity-title">Replied to "Best practices for React development"</div>
+        <div class="activity-meta">5 hours ago • Great insights on component lifecycle</div>
+      </div>
+
+      <div class="activity-item">
+        <div class="activity-title">Created new topic "Help with JavaScript async/await"</div>
+        <div class="activity-meta">1 day ago • 5 replies</div>
+      </div>
+
+      <div class="activity-item">
+        <div class="activity-title">Liked post in "Career Advice"</div>
+        <div class="activity-meta">2 days ago • Interview tips for junior developers</div>
+      </div>
+
+      <div class="activity-item">
+        <div class="activity-title">Updated profile information</div>
+        <div class="activity-meta">1 week ago</div>
+      </div>
+    </div>
+  </div>
+
+  <% if (isAdmin === 'true') { %>
+  <script>
+    async function getFlag() {
+      try {
+        const response = await fetch('/flag', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' }
+        });
+
+        if (response.ok) {
+          const data = await response.json();
+          const flagDisplay = document.getElementById('flag-display');
+          flagDisplay.textContent = data.flag;
+          flagDisplay.style.display = 'block';
+        } else {
+          alert('Failed to retrieve flag');
+        }
+      } catch (error) {
+        console.error('Error:', error);
+        alert('An error occurred while retrieving the flag');
+      }
+    }
+  </script>
+  <% } %>
+</body>
+</html>
