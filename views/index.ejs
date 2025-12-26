@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jack's Portfolio</title>
+
+  <style>
+    :root{
+      --bg-0:#0b1020;
+      --bg-1:#0f1730;
+      --card: rgba(255,255,255,0.92);
+      --card-solid:#ffffff;
+      --text:#0f172a;
+      --muted:#475569;
+      --muted-2:#64748b;
+      --border: rgba(15,23,42,0.10);
+      --shadow: 0 10px 30px rgba(2,6,23,0.12);
+      --shadow-soft: 0 6px 18px rgba(2,6,23,0.10);
+      --radius: 14px;
+
+      --brand-1:#667eea;
+      --brand-2:#764ba2;
+
+      --max: 1120px;
+    }
+
+    *{ margin:0; padding:0; box-sizing:border-box; }
+    html{ scroll-behavior:smooth; }
+    body{
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+      line-height: 1.55;
+      color: var(--text);
+      background:
+        radial-gradient(1200px 600px at 15% 0%, rgba(102,126,234,0.35), transparent 60%),
+        radial-gradient(900px 500px at 85% 20%, rgba(118,75,162,0.30), transparent 55%),
+        linear-gradient(180deg, var(--bg-0), var(--bg-1));
+      min-height:100vh;
+    }
+
+    .container{
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header / Nav */
+    header{
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      background: rgba(255,255,255,0.82);
+      border-bottom: 1px solid rgba(15,23,42,0.08);
+    }
+
+    nav{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding: 14px 0;
+      gap: 18px;
+    }
+
+    .logo{
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      color: #1f2a44;
+      display:flex;
+      align-items:center;
+      gap: 10px;
+      user-select:none;
+    }
+
+    .logo::before{
+      content:"";
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--brand-1), var(--brand-2));
+      box-shadow: 0 0 0 6px rgba(102,126,234,0.12);
+    }
+
+    nav ul{
+      display:flex;
+      list-style:none;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    nav ul li a{
+      text-decoration:none;
+      color:#0f172a;
+      font-weight:600;
+      font-size: 14px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      transition: background .2s, color .2s, transform .2s;
+      display:inline-flex;
+      align-items:center;
+      gap: 8px;
+    }
+
+    nav ul li a:hover{
+      background: rgba(102,126,234,0.10);
+      color:#1b2a7a;
+      transform: translateY(-1px);
+    }
+
+    /* Page layout */
+    main{
+      padding: 26px 0 40px;
+    }
+
+    .surface{
+      background: rgba(255,255,255,0.86);
+      border: 1px solid rgba(255,255,255,0.35);
+      box-shadow: var(--shadow);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    /* Hero */
+    .hero{
+      margin-top: 22px;
+      padding: 80px 0 64px;
+      text-align: center;
+      position: relative;
+    }
+
+    .hero .inner{
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .hero h1{
+      font-size: clamp(34px, 4vw, 52px);
+      line-height: 1.08;
+      margin-bottom: 14px;
+      letter-spacing: -0.6px;
+      color: #0b1222;
+    }
+
+    .hero p{
+      font-size: 18px;
+      color: var(--muted);
+      margin-bottom: 26px;
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      padding: 12px 18px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--brand-1), var(--brand-2));
+      color: #fff;
+      text-decoration:none;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      box-shadow: 0 12px 24px rgba(102,126,234,0.18);
+      transition: transform .15s ease, box-shadow .15s ease, filter .15s ease;
+    }
+
+    .btn:hover{
+      transform: translateY(-2px);
+      filter: saturate(1.05);
+      box-shadow: 0 16px 30px rgba(102,126,234,0.22);
+    }
+
+    .btn:active{
+      transform: translateY(0px);
+      box-shadow: 0 10px 20px rgba(102,126,234,0.18);
+    }
+
+    /* Sections */
+    section{
+      margin: 18px auto;
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .section-body{
+      padding: 56px 0;
+    }
+
+    .section-title{
+      text-align:center;
+      font-size: 30px;
+      letter-spacing: -0.4px;
+      margin-bottom: 28px;
+      color:#0b1222;
+    }
+
+    .lead{
+      text-align:center;
+      font-size: 16px;
+      max-width: 820px;
+      margin: 0 auto;
+      color: var(--muted);
+    }
+
+    /* Cards / grids */
+    .skills-grid{
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-top: 26px;
+    }
+
+    .skill-card{
+      background: var(--card-solid);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 18px 16px;
+      box-shadow: var(--shadow-soft);
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+
+    .skill-card:hover{
+      transform: translateY(-3px);
+      box-shadow: 0 14px 30px rgba(2,6,23,0.14);
+    }
+
+    .skill-card h3{
+      margin-bottom: 8px;
+      font-size: 15px;
+      color:#1b2a7a;
+      letter-spacing: -0.1px;
+    }
+
+    .skill-card p{
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .projects-grid{
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin-top: 26px;
+    }
+
+    .project-card{
+      background: var(--card-solid);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow:hidden;
+      box-shadow: var(--shadow-soft);
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+
+    .project-card:hover{
+      transform: translateY(-3px);
+      box-shadow: 0 14px 30px rgba(2,6,23,0.14);
+    }
+
+    .project-card img{
+      width:100%;
+      height: 190px;
+      object-fit: cover;
+      display:block;
+    }
+
+    .project-card .content{
+      padding: 16px 16px 18px;
+    }
+
+    .project-card h3{
+      margin-bottom: 8px;
+      font-size: 16px;
+      letter-spacing: -0.2px;
+      color:#0b1222;
+    }
+
+    .project-card p{
+      margin-bottom: 10px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .project-card p strong{
+      color:#0f172a;
+    }
+
+    /* Experience */
+    .companies{
+      text-align:center;
+    }
+
+    .company-logos{
+      display:flex;
+      justify-content:center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .company-logo{
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-weight: 800;
+      color:#0f172a;
+      box-shadow: var(--shadow-soft);
+      opacity: 0.95;
+      transition: transform .15s ease, opacity .15s ease;
+    }
+
+    .company-logo:hover{
+      transform: translateY(-2px);
+      opacity: 1;
+    }
+
+    /* Footer */
+    footer{
+      margin: 18px 0 30px;
+      text-align:center;
+      color: rgba(255,255,255,0.86);
+      padding: 18px 0 10px;
+    }
+
+    footer code{
+      background: rgba(255,255,255,0.12);
+      padding: 2px 8px;
+      border-radius: 999px;
+      color: rgba(255,255,255,0.92);
+    }
+
+    /* Responsive */
+    @media (max-width: 820px){
+      nav ul{ justify-content: center; }
+      .hero{ padding: 64px 0 46px; }
+      .section-body{ padding: 46px 0; }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <nav class="container">
+      <div class="logo">Jack.dev</div>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="/forum">Forum</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="surface hero">
+      <div class="inner">
+        <h1>Hi, I'm Jack</h1>
+        <p>Full-Stack Developer & Tech Enthusiast</p>
+        <a href="#projects" class="btn">View My Work</a>
+      </div>
+    </section>
+
+    <section id="about" class="surface">
+      <div class="section-body container">
+        <h2 class="section-title">About Me</h2>
+        <p class="lead">
+          I'm a passionate full-stack developer with over 8 years of experience building web applications
+          and leading development teams. I love creating innovative solutions and mentoring junior developers.
+        </p>
+      </div>
+    </section>
+
+    <section id="skills" class="surface">
+      <div class="section-body container">
+        <h2 class="section-title">Skills</h2>
+
+        <div class="skills-grid">
+          <div class="skill-card">
+            <h3>Programming Languages</h3>
+            <p>JavaScript, Python, Java, C++, Go, Rust</p>
+          </div>
+          <div class="skill-card">
+            <h3>Web Technologies</h3>
+            <p>React, Node.js, Express, Django, HTML5, CSS3, GraphQL</p>
+          </div>
+          <div class="skill-card">
+            <h3>Databases</h3>
+            <p>MongoDB, PostgreSQL, Redis, Elasticsearch</p>
+          </div>
+          <div class="skill-card">
+            <h3>DevOps & Tools</h3>
+            <p>Docker, Kubernetes, AWS, Jenkins, Git, Linux</p>
+          </div>
+          <div class="skill-card">
+            <h3>Soft Skills</h3>
+            <p>Leadership, Communication, Problem Solving, Team Collaboration</p>
+          </div>
+          <div class="skill-card">
+            <h3>Other</h3>
+            <p>Agile/Scrum, Technical Writing, Public Speaking, Mentoring</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="surface">
+      <div class="section-body container">
+        <h2 class="section-title">Featured Projects</h2>
+
+        <div class="projects-grid">
+          <div class="project-card">
+            <img
+              src="https://images.unsplash.com/photo-1557825835-70d97c4aa567?auto=format&fit=crop&w=1200&q=80"
+              alt="E-Commerce Platform"
+              loading="lazy"
+            />
+            <div class="content">
+              <h3>E-Commerce Platform</h3>
+              <p>Built a scalable e-commerce platform handling millions of transactions daily using microservices architecture.</p>
+              <p><strong>Tech:</strong> React, Node.js, MongoDB, Docker</p>
+            </div>
+          </div>
+
+          <div class="project-card">
+            <img
+              src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80"
+              alt="Data Analytics Dashboard"
+              loading="lazy"
+            />
+            <div class="content">
+              <h3>Data Analytics Dashboard</h3>
+              <p>Created a real-time analytics dashboard for business intelligence with interactive visualizations.</p>
+              <p><strong>Tech:</strong> Python, D3.js, PostgreSQL, Redis</p>
+            </div>
+          </div>
+
+          <div class="project-card">
+            <img
+              src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1200&q=80"
+              alt="AI Chatbot System"
+              loading="lazy"
+            />
+            <div class="content">
+              <h3>AI Chatbot System</h3>
+              <p>Developed an intelligent chatbot system using machine learning for customer support automation.</p>
+              <p><strong>Tech:</strong> Python, TensorFlow, Flask, MongoDB</p>
+            </div>
+          </div>
+
+          <div class="project-card">
+            <img
+              src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1200&q=80"
+              alt="Security Monitoring Tool"
+              loading="lazy"
+            />
+            <div class="content">
+              <h3>Security Monitoring Tool</h3>
+              <p>Built a comprehensive security monitoring and alerting system for enterprise networks.</p>
+              <p><strong>Tech:</strong> Go, Elasticsearch, Kibana, Docker</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience" class="surface">
+      <div class="section-body container">
+        <h2 class="section-title">Experience</h2>
+
+        <div class="companies">
+          <p class="lead" style="margin-bottom: 10px;">I've had the privilege of working with industry leaders:</p>
+          <div class="company-logos">
+            <div class="company-logo">Google</div>
+            <div class="company-logo">Meta</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="container">
+        <p>&copy; 2025 Jack. All rights reserved.</p>
+        <p>Made in love by <code>jackofallwebsites</code></p>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>
