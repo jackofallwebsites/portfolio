@@ -27,6 +27,56 @@ app.get('/', (req, res) => {
   res.render("index");
 });
 
+app.get('/forum', (req, res) => {
+  res.render("forum");
+});
+
+app.get('/profile', (req, res) => {
+  if (req.signedCookies['loggedin'] != "true") {
+    return res.redirect('/login');
+  }
+
+  res.render("profile", { username: req.signedCookies['username'] , isAdmin: req.signedCookies['admin']});
+});
+
+app.get('/login', (req, res) => {
+  if (req.signedCookies['loggedin'] == "true") {
+    return res.redirect('/profile');
+  }
+
+  res.render('login')
+});
+
+app.post('/login', (req, res) => {
+    if (req.signedCookies['loggedin'] == "true") {
+      return res.redirect('/profile');
+    }
+
+    const username = req.body['username'];
+    const password = req.body['password'];
+
+    if (username && password) {
+        res.cookie('loggedin', "true", { signed: true });
+        res.cookie('username', username, { signed: true });
+    }
+
+    res.redirect('/profile');
+})
+
+app.post('/flag', (req, res) => {
+  if (req.signedCookies['admin'] != "true") {
+    return res.status(403).send("Access denied");
+  }
+  res.send({ flag: process.env.FLAG || 'fake_flag' });
+});
+
+app.get('/logout', (req, res) => {
+  res.clearCookie('loggedin');
+  res.clearCookie('username');
+  res.clearCookie('admin');
+  res.redirect('/');
+});
+
 app.listen(port, () => {
   console.log(`App listening on port ${port}`)
 })
